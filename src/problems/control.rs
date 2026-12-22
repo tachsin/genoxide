@@ -766,7 +766,8 @@ impl DoublePole {
 }
 
 #[cfg(test)]
-#[expect(clippy::needless_range_loop)]
+// allowed, not expected: clippy from Rust 1.100 no longer flags these loops
+#[allow(clippy::needless_range_loop)]
 mod tests {
     use super::*;
     use crate::StreamRng;
