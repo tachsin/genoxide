@@ -5,6 +5,7 @@ use super::{
     NanPolicy, Outcome, Progress, Stop, StopReason, Wanted, checkpoint, trace, validate_checkpoint,
 };
 use crate::algorithm::Incremental;
+use crate::clock::Instant;
 use crate::genome::Genome;
 use crate::observer::{Observer, Snapshot};
 use crate::{Error, Fitness, Individual, Result};
@@ -16,7 +17,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc;
 use std::sync::{Arc, Mutex};
 use std::thread;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// The most workers an [`AsyncEngine`] starts: far more than the CPUs of one machine, for fitness
 /// functions that mostly wait, and few enough that starting them doesn't exhaust the system.

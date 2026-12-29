@@ -54,13 +54,14 @@ fn main() -> genoxide::Result<()> {
 - **Multi-objective:** NSGA-II, NSGA-III, SPEA2, MOEA/D and SMS-EMOA, with quality indicators.
 - **Test problems:** classic continuous functions such as Rastrigin, Rosenbrock and Branin, with their bounds, known optima and references; constrained ones, CEC 2006's g01-g24 and engineering designs such as the welded beam and the pressure vessel; multi-objective ones such as ZDT, DTLZ and the constrained BNH and OSY, with their optimal fronts.
 - **Engine:** parallel, batch and asynchronous evaluation, island models, constraints, checkpoints, reproducible seeds.
+- **In browsers:** web pages and Node (`wasm32-unknown-unknown`), with the feature `wasm_js` and the same results to the bit.
 - **Beyond Rust:** a Python package, and a [command-line program](docs/cli.md) for fitness functions in any language.
 
 The full list is in [docs/features.md](docs/features.md).
 
 ## Python
 
-`pip install genoxide`: wheels for 64-bit Linux, macOS and Windows, CPython 3.10 and later. genoxide is built and tested on 64-bit platforms only.
+`pip install genoxide`: wheels for 64-bit Linux, macOS and Windows, CPython 3.10 and later. The Python package is built and tested on 64-bit platforms only.
 
 ```python
 import genoxide as gx

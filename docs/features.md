@@ -109,6 +109,7 @@ What genoxide has on main; [docs.rs](https://docs.rs/genoxide) documents the lat
 
 - **Python:** `pip install genoxide`, with numpy genomes and vectorized fitness functions. See [python/README.md](../python/README.md).
 - **Command line:** the `genoxide` program runs an optimization described in a TOML or JSON file. The fitness function is any program, in any language, that reads a genome per line and writes its fitness. See [cli.md](cli.md).
+- **Browsers:** genoxide runs in web pages and Node (`wasm32-unknown-unknown`) with the feature `wasm_js`: `cargo add genoxide --features wasm_js`. A seeded run gives the same results there, to the bit. Evaluation is on one thread, and the asynchronous engine, which needs threads, returns an error.
 
   ```text
   cargo install genoxide --features cli

@@ -5,7 +5,7 @@ members = ["python"]
 # cargo commands at the root build the library only: maturin builds the Python package
 default-members = ["."]
 # crates of their own, with genoxide as a path dependency
-exclude = ["benchmarks", "examples/gpu"]
+exclude = ["benchmarks", "examples/gpu", "tests/browser"]
 
 [workspace.package]
 # genoxide's version, which the Python package has as well: release-plz bumps it here
@@ -39,6 +39,12 @@ toml = { version = "0.9", optional = true, default-features = false, features = 
 tracing = { version = "0.1.41", optional = true, default-features = false, features = ["std"] }
 libm = "0.2"
 
+# in browsers, the randomness and the clock are JavaScript's (the feature `wasm_js`)
+[target.'cfg(all(target_family = "wasm", target_os = "unknown"))'.dependencies]
+# rand's source of randomness: the version rand depends on, only to turn its feature on
+getrandom = { version = "0.4", optional = true, features = ["wasm_js"] }
+web-time = { version = "1.1", optional = true }
+
 [features]
 default = ["parallel"]
 # parallel fitness evaluation with rayon
@@ -49,6 +55,9 @@ tracing = ["dep:tracing"]
 serde = ["dep:serde", "dep:postcard", "rand_chacha/serde"]
 # the `genoxide` program: runs described in TOML or JSON files, with any program as the fitness
 cli = ["parallel", "serde", "dep:serde_json", "dep:toml"]
+# browsers and Node (wasm32-unknown-unknown): random seeds and the time from JavaScript. It changes
+# nothing on other targets
+wasm_js = ["dep:getrandom", "dep:web-time"]
 
 [dev-dependencies]
 criterion = "0.8"

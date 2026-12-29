@@ -2,6 +2,8 @@
 /examples/gpu/target
 /examples/gpu/Cargo.lock
 /python/target
+/tests/browser/target
+/tests/browser/Cargo.lock
 __pycache__/
 *.so
 *.pyd

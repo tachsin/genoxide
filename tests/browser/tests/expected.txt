@@ -1,0 +1,7 @@
+GA, bits: 30 generations, 1423 evaluations, 745a47a58c0d49c4
+GA, permutation: 40 generations, 2420 evaluations, 4827866993123296
+DE, resumed: 50 generations, 5100 evaluations, ac1d5ec512e53ce7
+CMA-ES: 339 generations, 4000 evaluations, 9cd5d68fb2381a4c
+NEAT: 40 generations, 5699 evaluations, 52100cd1f309fe45
+Bayesian optimization: 9 generations, 15 evaluations, f4b0761c6f1053a5
+NSGA-II: 40 generations, 1640 evaluations, 7c9c0bbe01417c60

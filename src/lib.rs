@@ -82,6 +82,10 @@
 //! - `cli`: the `genoxide` program, which runs an optimization described in a TOML or JSON file
 //!   with any program as the fitness function, see
 //!   [docs/cli.md](https://github.com/tachsin/genoxide/blob/main/docs/cli.md)
+//! - `wasm_js`: for browsers and Node, the target `wasm32-unknown-unknown`, which needs it: random
+//!   seeds and the time come from JavaScript. Seeded runs give the same results as everywhere
+//!   else. Without threads there, evaluation is on one thread, and an
+//!   [`AsyncEngine`](engine::AsyncEngine)'s run is an error. On other targets it changes nothing
 //!
 //! For Python, the [`genoxide` package on PyPI](https://pypi.org/project/genoxide/) runs the
 //! algorithms with fitness functions in Python and numpy. Its source is in
@@ -99,6 +103,7 @@
 pub mod algorithm;
 #[cfg(feature = "serde")]
 pub mod checkpoint;
+pub(crate) mod clock;
 pub mod constraint;
 pub mod engine;
 pub mod error;
