@@ -101,7 +101,7 @@ pub const AUTO_LIMIT: usize = 10_000;
 /// |---|---|
 /// | `Auto` (the default) | Supplied if the fitness function [provides](FitnessFunction::provides) them, forward differences otherwise (up to [`AUTO_LIMIT`] genes that aren't fixed) |
 /// | `Supplied` | Supplied: a run fails at its start if the fitness function provides none |
-/// | `Forward { step }`, `Central { step }` | Finite differences, even if the fitness function provides gradients, e.g. to compare them; `step` relative (`h = step · max(|xᵢ|, 1)`), `None` for [`FORWARD_STEP`] or [`CENTRAL_STEP`] |
+/// | `Forward { step }`, `Central { step }` | Finite differences, even if the fitness function provides gradients, e.g. to compare them; `step` relative (`h = step · max(\|xᵢ\|, 1)`), `None` for [`FORWARD_STEP`] or [`CENTRAL_STEP`] |
 ///
 /// The [`Engine`](crate::Engine) resolves `Auto` when a run starts, through the algorithm's
 /// [`prepare`](crate::Algorithm::prepare). Driven by hand, with ask and tell and no engine, an
