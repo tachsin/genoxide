@@ -27,6 +27,7 @@ pub(crate) use info::{GenomeHashing, InfoStore};
 pub use stop::{STALL_GENERATIONS, Stop, StopReason};
 
 use crate::algorithm::{Algorithm, Candidates};
+use crate::clock::Instant;
 use crate::genome::Genome;
 use crate::observer::{Observer, Snapshot};
 use crate::{Error, Fitness, Individual, Objective, Result};
@@ -34,7 +35,7 @@ use std::any::Any;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// A fitness function: scores a genome.
 ///

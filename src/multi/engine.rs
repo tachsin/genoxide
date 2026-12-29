@@ -1,6 +1,7 @@
 //! Running a multi-objective algorithm.
 
 use super::{MultiObjectiveAlgorithm, Scores};
+use crate::clock::Instant;
 use crate::engine::{
     Batch, Checkpoint, Info, InfoStore, NanPolicy, Progress, checkpoint, evaluate_all,
     evaluate_batch, stalled, trace, validate_checkpoint,
@@ -11,7 +12,7 @@ use std::any::Any;
 use std::fmt;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
-use std::time::{Duration, Instant};
+use std::time::Duration;
 
 /// A multi-objective fitness function: scores a genome on `M` objectives.
 ///

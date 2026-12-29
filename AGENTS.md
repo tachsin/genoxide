@@ -1236,6 +1236,10 @@ fn main() -> genoxide::Result<()> {
 
 When the fitness function changes during a run (adaptive penalty weights, a retrained surrogate), call `ga.reevaluate()?` between a tell and the next ask (in an `Engine`, from `.control`): the next ask gives the whole population, its tell scores it again without starting a generation, and `best()` is then the best by the new function. The single-objective algorithms other than `SteadyGa` have `reevaluate()` (the `Reevaluate` trait): DE, ES and CMA-ES score their population again, PSO its positions and personal bests, local search its current solution and best, Nelder-Mead its simplex, L-BFGS-B its current point (dropping its correction pairs), and `Islands` every island.
 
+### In a browser
+
+`cargo add genoxide --features wasm_js` for the target `wasm32-unknown-unknown` (web pages, workers, Node): random seeds and the time come from JavaScript; without the feature the build stops in `getrandom`. A seeded run gives the same bits as natively. Evaluation is on one thread, `.parallel(true)` included, and an `AsyncEngine`'s run is an error, as there are no threads. A long run blocks the page: run it in a worker, or a few generations per frame with ask / tell.
+
 ### Without Rust: the `genoxide` program
 
 `cargo install genoxide --features cli`; `genoxide run run.toml` (or JSON). Each worker runs `fitness.command`: a genome per stdin line in, objective values (then an optional violation) per stdout line out; with `gradient = true` and `constraints = m` in `[fitness]`, the score, its gradient, the m constraint values and their Jacobian (for `mma`). The result is JSON on stdout. Settings: [docs/cli.md](docs/cli.md).
@@ -1284,6 +1288,7 @@ every = 50
 | `Error::NanFitness` | Fix the NaN, or keep `NanPolicy::Invalid` |
 | `Error::InvalidFitness` | A violation must be ≥ 0: use `constraint::at_most` and friends |
 | `Error::TellWithoutAsk` / `Error::FitnessCount` | One `tell` per `ask`, one fitness per asked genome, in order |
+| `The wasm32/64-unknown-unknown are not supported by default` (from `getrandom`) | Enable genoxide's `wasm_js` feature ([In a browser](#in-a-browser)) |
 | Best solution infeasible | Run longer, check the constraints, or add a feasible genome with `.initial_genomes(...)` |
 | Adam hovers near the minimum and doesn't converge | Lower the learning rate over the run in `.control` (`set_learning_rate`), e.g. halved every few hundred steps |
 | `FirstOrder` diverges to the bounds, or its loss grows | A smaller learning rate (gradient descent and momentum need `lr` below 2 / the largest curvature), or Adam, whose steps don't scale with the gradient |

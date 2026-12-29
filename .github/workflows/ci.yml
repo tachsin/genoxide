@@ -69,6 +69,38 @@ jobs:
         env:
           RAYON_NUM_THREADS: 1
 
+  browser:
+    name: Browser
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/browser
+    env:
+      CARGO_TARGET_WASM32_UNKNOWN_UNKNOWN_RUNNER: wasm-bindgen-test-runner
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: tests/browser
+      - uses: taiki-e/install-action@v2
+        with:
+          # the same version as wasm-bindgen in tests/browser/Cargo.toml
+          tool: wasm-bindgen@0.2.131
+      # the same expected results natively, in Node, and in the runner's Chrome, on the page and in
+      # a worker
+      - run: cargo test
+      - run: cargo test --target wasm32-unknown-unknown
+      - run: cargo test --target wasm32-unknown-unknown --no-default-features
+      - run: CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver" cargo test --target wasm32-unknown-unknown
+        env:
+          WASM_BINDGEN_USE_BROWSER: "1"
+      - run: CHROMEDRIVER="$CHROMEWEBDRIVER/chromedriver" cargo test --target wasm32-unknown-unknown
+        env:
+          WASM_BINDGEN_USE_DEDICATED_WORKER: "1"
+
   examples:
     name: Examples
     runs-on: ubuntu-latest
